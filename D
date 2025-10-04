@@ -1,0 +1,28 @@
+local player = game:GetService("Players").LocalPlayer
+local backpack = player:WaitForChild("Backpack")
+
+while task.wait(0.5) do
+    -- Dùng Weight
+    local weight = backpack:FindFirstChild("Weight")
+    if weight then
+        local toolScript = weight:FindFirstChild("ToolScript")
+        local lift = toolScript and toolScript:FindFirstChild("Lift")
+        if lift then
+            player.Character.Humanoid:EquipTool(weight)
+            task.wait(0.1)
+            lift:FireServer()
+        end
+    end
+
+    -- Dùng Drink
+    local drink = backpack:FindFirstChild("Drink") or player.Character:FindFirstChild("Drink")
+    if drink then
+        local toolScript = drink:FindFirstChild("ToolScript")
+        local drinkRemote = toolScript and toolScript:FindFirstChild("Drink")
+        if drinkRemote then
+            player.Character.Humanoid:EquipTool(drink)
+            task.wait(0.1)
+            drinkRemote:FireServer()
+        end
+    end
+end
